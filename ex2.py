@@ -48,6 +48,12 @@ def Eplot(energies):
     ax.plot_trisurf(energies[..., 0], energies[..., 1], energies[..., 2], cmap=cm.viridis)
     plt.show()
 
+def Eplot2(energies1,energies2):
+    fig = plt.figure()
+    ax = plt.axes(projection='3d')
+    ax.plot_trisurf(energies1[..., 0], energies1[..., 1], energies1[..., 2], cmap=cm.viridis)
+    ax.plot_trisurf(energies2[..., 0], energies2[..., 1], energies2[..., 2], cmap=cm.plasma)
+    plt.show()
 
 # generates reasonable values for kr and ktheta
 def fit_func1(energies, kr, k0):
