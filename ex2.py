@@ -91,11 +91,20 @@ def k2v(kr, ktheta,equ):
 
 parse = argparse.ArgumentParser('please input file directory')
 parse.add_argument('directory', help='input directory of energy files here', type=str)
+parse.add_argument('--size', type=float, help='the fraction of the energy files used for fitting, takes values from 0-1', default=0.3)
 
 args = parse.parse_args()
 
 path = str(args.directory)
+size = args.size
 Energies = parser(path)
 equ = equest(Energies)
 
-print(f'The equiliibrium geometry is r={equ[0]} Angstrom , theta={round(np.degrees(equ[1]))} degrees, with energy={round(equ[2],3)} Hartree')
+print(f'The equiliibrium geometry is r={equ[0]} Angstrom , theta={round(np.degrees(equ[1]))} degrees, with energy={round(equ[2],3)} Hartree')\
+
+Eplot(Energies)
+kr , ktheta = fit(Energies, size)
+vr , vtheta = k2v(kr, ktheta, equ)
+
+print(f'The stretching mode has frequency vr={round(vr)} cm-1 and the bending mode has frequency v={round(vtheta)} cm-1')
+
