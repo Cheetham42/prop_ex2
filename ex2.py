@@ -1,5 +1,7 @@
 
 import os
+from ctypes.wintypes import BOOL
+
 import numpy as np
 import scipy.optimize as opt
 import matplotlib.pyplot as plt
@@ -49,7 +51,10 @@ def Eplot(energies):
     plt.show()
 
 def Eplot2(energies1,energies2):
-    fig = plt.figure()
+    ax = plt.axes(projection='3d')
+    ax.set_xlabel('Bond length / $\\AA$')
+    ax.set_ylabel('Bond angle / $\\theta$')
+    ax.set_zlabel('Energy / $E_h$')
     ax = plt.axes(projection='3d')
     ax.plot_trisurf(energies1[..., 0], energies1[..., 1], energies1[..., 2], cmap=cm.viridis)
     ax.plot_trisurf(energies2[..., 0], energies2[..., 1], energies2[..., 2], cmap=cm.plasma)
@@ -92,17 +97,32 @@ def k2v(kr, ktheta,equ):
 
     return vr, vtheta
 
+def fitenergies(energies, size,kr,ktheta):
+    equ = equest(energies)
+    fitenergies = []
+    for i in minenergies(energies, size):
+        fitenergies.append([i[0],i[1],equ[2] + 0.5 * kr * (i[0] - equ[0]) ** 2 + 0.5 * ktheta * (i[1] - equ[1]) ** 2])
+
+    return np.array(fitenergies)
+
 
 # command line argument parsing
 
 parse = argparse.ArgumentParser('please input file directory')
 parse.add_argument('directory', help='input directory of energy files here', type=str)
 parse.add_argument('--size', type=float, help='the fraction of the energy files used for fitting, takes values from 0-1', default=0.3)
+parse.add_argument('-fv','--fitvis', help='if TRUE, this will output a 3d plot of the fitted energies around the minimum energie', action='store_true')
+args = parse.parse_args()
+path = str(args.directory)
+args = parse.parse_args()
+path = args.directory
 
 args = parse.parse_args()
 
 path = str(args.directory)
 size = args.size
+fitvis = args.fitvis
+
 Energies = parser(path)
 equ = equest(Energies)
 
@@ -113,4 +133,8 @@ kr , ktheta = fit(Energies, size)
 vr , vtheta = k2v(kr, ktheta, equ)
 
 print(f'The stretching mode has frequency vr={round(vr)} cm-1 and the bending mode has frequency v={round(vtheta)} cm-1')
+
+if fitvis:
+    fitE = fitenergies(Energies, size, kr, ktheta)
+    Eplot2(minenergies(Energies, size),fitE)
 
