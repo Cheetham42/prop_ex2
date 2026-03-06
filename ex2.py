@@ -159,7 +159,7 @@ def fitenergies(energies, size, kr, ktheta):
 parse = argparse.ArgumentParser('please input file directory')
 parse.add_argument('directory', help='input directory of energy files here', type=str)
 parse.add_argument('--size', type=float, help='the fraction of the energy files used for fitting, takes values from 0-1', default=0.3)
-parse.add_argument('-fv', '--fitvis', choices=[0, 1, 2], help= 'if == 0, then visualise output just input values, if == 1 show the fit locally to the minimum, if == 2 show global fit,', type=int ,default=0)
+parse.add_argument('-fv', '--fitvis', choices=[0, 1, 2], help= 'if 0, then visualise output just input values, if 1 show the fit locally to the minimum, if 2 show global fit,', type=int ,default=0)
 
 args = parse.parse_args()
 
