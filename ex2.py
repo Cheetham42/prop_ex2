@@ -8,6 +8,16 @@ from matplotlib import cm
 import argparse
 
 
+def name(path):
+    """
+    :param path: the directory holding the energy files
+    :return: the name of the molecule (the first part of the first file)
+    """
+    files = os.listdir(path)
+    mol = files[0].split('.')[0]  # molecule name
+    return mol
+
+
 def parser(path):
 
     """
@@ -157,15 +167,16 @@ path = str(args.directory)
 size = args.size
 fitvis = args.fitvis
 
+nom = name(path)
 Energies = parser(path)
 equ = equest(Energies)
 
-print(f'The equiliibrium geometry is r={equ[0]} Angstrom , theta={round(np.degrees(equ[1]))} degrees, with energy={round(equ[2],3)} Hartree')\
+print(f'The equiliibrium geometry of {nom} is r={equ[0]} Angstrom , theta={round(np.degrees(equ[1]))} degrees, with energy={round(equ[2],3)} Hartree')\
 
 kr, ktheta = fit(Energies, size)
 vr, vtheta = k2v(kr, ktheta, equ)
 
-print(f'The stretching mode has frequency vr={round(vr)} cm-1 and the bending mode has frequency v={round(vtheta)} cm-1')
+print(f'The stretching mode of {nom} has frequency vr={round(vr)} cm-1 and the bending mode of {nom} has frequency v={round(vtheta)} cm-1')
 
 if fitvis == 0:
     Eplot(Energies)
