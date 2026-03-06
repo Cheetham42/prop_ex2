@@ -8,7 +8,6 @@ from matplotlib import cm
 import argparse
 
 
-
 def parser(path):
 
     """
@@ -36,7 +35,7 @@ def parser(path):
     return np.array(data) #convert python list to numpy array
 
 
-#returns the point with the lowest energy
+
 def equest(energies):
     #returns the geometry and energy of the minimum energy point
     return energies[np.argmin(energies[..., 2])]
